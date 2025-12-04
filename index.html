@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Garden Of Mirror - Elegant Premium</title>
+
+    <!-- Bootstrap 4.6 -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+    />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ===================== RESET ===================== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        background: #111;
+        color: #eee;
+      }
+
+      /* ===================== SIDEBAR ===================== */
+      #sidebar {
+        width: 260px;
+        height: 100vh;
+        position: fixed;
+        top: 0;
+        left: 0;
+        background: #000;
+        border-right: 2px solid #c0c0c0;
+        padding: 30px 20px;
+        z-index: 1000;
+      }
+      .sidebar-header h3 {
+        font-family: "Playfair Display", serif;
+        color: #c0c0c0;
+        font-size: 22px;
+        text-align: center;
+        letter-spacing: 2px;
+        margin-bottom: 40px;
+        font-weight: 700;
+      }
+      #sidebar ul {
+        list-style: none;
+      }
+      #sidebar ul li a {
+        display: block;
+        color: #bbb;
+        font-size: 15px;
+        text-decoration: none;
+        padding: 12px 10px;
+        transition: 0.3s;
+        border-left: 3px solid transparent;
+      }
+      #sidebar ul li a:hover {
+        color: #fff;
+        background: #1a1a1a;
+        padding-left: 15px;
+        border-left: 3px solid #c0c0c0;
+      }
+
+      /* button mobile */
+      #menu-toggle {
+        display: none;
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        background: #c0c0c0;
+        color: #000;
+        border: none;
+        padding: 10px 15px;
+        font-size: 18px;
+        z-index: 1100;
+        border-radius: 6px;
+      }
+
+      /* ===================== MAIN ===================== */
+      #main-content {
+        margin-left: 260px;
+        transition: 0.3s;
+      }
+
+      /* ===================== HERO ===================== */
+      .hero-section {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        background: url("Gemini_Generated_Image_y7yae1y7yae1y7ya.png")
+          center/cover;
+        position: relative;
+      }
+      .hero-section:before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+      }
+      .hero-section h1 {
+        position: relative;
+        font-family: "Playfair Display", serif;
+        font-size: 54px;
+        color: #fff;
+        font-weight: 700;
+        letter-spacing: 3px;
+        animation: fadeIn 1.5s ease;
+      }
+      .hero-section p {
+        position: relative;
+        font-size: 20px;
+        font-weight: 300;
+        margin-top: 10px;
+        color: #ddd;
+        animation: fadeInUp 2s ease;
+      }
+      .cta-button {
+        position: relative;
+        margin-top: 25px;
+        background: #c0c0c0;
+        color: #000;
+        padding: 12px 35px;
+        font-weight: 600;
+        border-radius: 30px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: 0.3s;
+      }
+      .cta-button:hover {
+        background: #fff;
+        color: #000;
+        transform: scale(1.05);
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* ===================== SECTION TITLE ===================== */
+      section {
+        padding: 90px 6%;
+      }
+      section h2 {
+        font-family: "Playfair Display";
+        font-size: 35px;
+        margin-bottom: 35px;
+        color: #c0c0c0;
+        text-align: center;
+        font-weight: 600;
+      }
+
+      /* ===================== PRODUCT ===================== */
+      .product-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 35px;
+      }
+      .product-item {
+        background: #181818;
+        padding: 20px;
+        border-radius: 12px;
+        width: 260px;
+        transition: 0.4s;
+        text-align: center;
+      }
+      .product-item:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 8px 25px rgba(110, 108, 100, 0.4);
+      }
+      .product-item img {
+        width: 100%;
+        height: 320px;
+        object-fit: cover;
+        border-radius: 10px;
+        transition: 0.3s;
+      }
+      .product-item:hover img {
+        transform: scale(1.07);
+      }
+      .product-item h3 {
+        margin-top: 15px;
+        font-weight: 500;
+        font-size: 18px;
+        letter-spacing: 0.5px;
+      }
+
+      /* ===================== VIDEO ===================== */
+      .video-container {
+        position: relative;
+        width: 75%;
+        margin: auto;
+        padding-bottom: 42%;
+        border: 3px solid #c0c0c0;
+        border-radius: 10px;
+      }
+      .video-container iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 10px;
+      }
+
+      /* ===================== ABOUT ===================== */
+      .about-section p {
+        max-width: 800px;
+        margin: auto;
+        font-size: 17px;
+        line-height: 1.9;
+        text-align: center;
+        color: #ccc;
+      }
+
+      /* ===================== CONTACT ===================== */
+      .contact-form {
+        max-width: 450px;
+        margin: 30px auto 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .contact-form input,
+      .contact-form textarea {
+        background: #222;
+        border: 1px solid #555;
+        color: #eee;
+        padding: 12px;
+        border-radius: 6px;
+        margin-bottom: 15px;
+      }
+      .contact-form button {
+        background: #c0c0c0;
+        color: #000;
+        border: none;
+        padding: 12px;
+        font-weight: 600;
+        border-radius: 30px;
+        transition: 0.3s;
+      }
+      .contact-form button:hover {
+        background: #fff;
+        color: #000;
+      }
+
+      /* ===================== FOOTER ===================== */
+      footer {
+        background: #000;
+        padding: 25px 5%;
+        text-align: center;
+        color: #c0c0c0;
+        font-size: 14px;
+        border-top: 2px solid #c0c0c0;
+      }
+
+      /* ===================== FADE SCROLL ===================== */
+      .fade {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: 0.8s;
+      }
+      .fade.show {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* ===================== RESPONSIVE ===================== */
+      @media (max-width: 768px) {
+        #sidebar {
+          transform: translateX(-260px);
+        }
+        #sidebar.active {
+          transform: translateX(0);
+        }
+        #main-content {
+          margin-left: 0;
+        }
+        #main-content.shifted {
+          margin-left: 260px;
+        }
+        #menu-toggle {
+          display: block;
+        }
+        .hero-section h1 {
+          font-size: 38px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <button id="menu-toggle">☰</button>
+
+    <aside id="sidebar">
+      <div class="sidebar-header"><h3>GARDEN OF MIRROR</h3></div>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#products">Product</a></li>
+        <li><a href="#video">Product Videos</a></li>
+        <li><a href="#about">About Brand</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </aside>
+
+    <main id="main-content">
+      <section id="home" class="hero-section">
+        <h1 style="font-family: 'Baskerville Display PT', serif">
+          GARDEN OF MIRROR
+        </h1>
+        <p style="font-family: 'Baskerville Display PT', serif">
+          Eu De Men's perfume.
+        </p>
+        <a href="#products" class="cta-button">See Collection</a>
+      </section>
+
+      <section id="products">
+        <h2>Product Collection</h2>
+        <div class="product-grid">
+          <div class="product-item fade">
+            <img src="star in eyes.png" />
+            <h3>Stars In Eyes</h3>
+          </div>
+          <div class="product-item fade">
+            <img src="noir.png" />
+            <h3>Noir</h3>
+          </div>
+          <div class="product-item fade">
+            <img src="bleu.png" />
+            <h3>bleu</h3>
+          </div>
+        </div>
+      </section>
+
+      <section id="video">
+        <h2>Commercial Product Videos</h2>
+        <div class="video-container fade">
+          <iframe
+            src="https://www.youtube.com/embed/Q3FwrGtb7Is?si=m4bKztD4bDUH4dWJ"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </section>
+
+      <section id="about" class="about-section fade">
+        <h2>About Garden Of Mirror</h2>
+        <p>
+          Since 2020, we create perfume that breathes minimalism and timeless
+          luxury.
+        </p>
+      </section>
+
+      <section id="contact" class="fade">
+        <h2>Contact Us</h2>
+        <form class="contact-form">
+          <input type="text" placeholder="Your Name" required />
+          <input type="email" placeholder="Email" required />
+          <textarea placeholder="Message"></textarea>
+          <button>Send Message</button>
+        </form>
+      </section>
+      <!-- ================= FOOTER CONTACT ================= -->
+      <footer
+        style="
+          background: #111;
+          color: #eee;
+          text-align: center;
+          padding: 35px 20px;
+          margin-top: 60px;
+        "
+      >
+        <h3 style="font-weight: 600; letter-spacing: 1px; margin-bottom: 18px">
+          Contact & Social Media
+        </h3>
+
+        <div
+          style="
+            display: flex;
+            justify-content: center;
+            gap: 22px;
+            margin-bottom: 18px;
+          "
+        >
+          <a
+            href="https://instagram.com/minisoindo"
+            target="_blank"
+            style="color: #c0c0c0; text-decoration: none; transition: 0.3s"
+          >
+            <i data-feather="instagram" style="width: 26px; height: 26px"></i>
+          </a>
+          <a
+            href="https://wa.me/6289530618214"
+            target="_blank"
+            style="color: #c0c0c0; text-decoration: none; transition: 0.3s"
+          >
+            <i
+              data-feather="message-circle"
+              style="width: 26px; height: 26px"
+            ></i>
+          </a>
+          <a
+            href="https://tiktok.com/@minisoindonesia"
+            target="_blank"
+            style="color: #c0c0c0; text-decoration: none; transition: 0.3s"
+          >
+            <i data-feather="music" style="width: 26px; height: 26px"></i>
+          </a>
+        </div>
+      </footer>
+
+      <footer>&copy; 2025 Garden of Mirror - All Rights Reserved.</footer>
+    </main>
+
+    <script>
+      document.getElementById("menu-toggle").onclick = function () {
+        document.getElementById("sidebar").classList.toggle("active");
+        document.getElementById("main-content").classList.toggle("shifted");
+      };
+
+      const fadeElements = document.querySelectorAll(".fade");
+      function fadeOnScroll() {
+        fadeElements.forEach((el) => {
+          if (el.getBoundingClientRect().top < window.innerHeight - 80) {
+            el.classList.add("show");
+          }
+        });
+      }
+      window.addEventListener("scroll", fadeOnScroll);
+      fadeOnScroll();
+    </script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script>
+      feather.replace();
+    </script>
+  </body>
+</html>
